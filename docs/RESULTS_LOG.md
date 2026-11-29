@@ -818,6 +818,40 @@ No messages were flagged. Days 1-11 (66 simulations per cell): merged_turns base
 with gpt-oss-120b, 0/66 with qwen3.8-27b in both versions; first_turn_stop base 2/66, fix 1/66 with
 gpt-oss-120b, 0 with qwen3.8.
 
+## 2026-11-29: RQ3 day 12 (chunk 12/15, tasks 86 and 90); paused, ended by a reboot, last cell re-run
+
+Fix first (even `k`), started by hand at 00:11 IST after the 24 h gate had passed and both Groq quotas
+had refilled. A system update at 00:12, one minute after the start, upgraded the NVIDIA userspace
+libraries from 620.70 to 620.73 while the 620.70 kernel module stayed loaded. The agent server had
+started at 00:11 and kept its CUDA context, so the run was not affected. Fix (12 simulations) and base
+with gpt-oss-120b (6) finished with 0 infra errors. At 01:11 the author paused the run (cgroup
+freeze) during the first simulation of base × qwen3.8-27b. The laptop was then rebooted with the run
+still paused, which ended it; no base × qwen3.8-27b simulation had been saved, so none was lost or
+saved as `infrastructure_error`.
+
+Re-run of that cell, 21:52-22:01 IST the same day, started by hand at the author's request. The 24 h
+gate was skipped by backdating `rq3_state/last_attempt` (estimated remaining qwen3.8-27b quota
+~190K). "Resuming run from 66 runs. 6 runs remaining."; all 6 completed, 0 infra errors. That cell
+ran about 21 h after the rest of chunk 12 but on the same calendar day, so section 14's same-day
+blocking holds. It ran on NVIDIA driver 620.73 after the reboot, while the other three cells of chunk
+12 and all earlier chunks ran on 620.70; from chunk 13 on, every cell runs on 620.73. All 24 ended
+`user_stop`; no run printed a "run config has changed" warning, and no rate-limit errors occurred.
+
+| Cell | merged_turns | first_turn_stop |
+|---|---|---|
+| base, gpt-oss-120b | 0/6 | 0/6 |
+| fix, gpt-oss-120b | 2/6 | 0/6 |
+| base, qwen3.8-27b | 0/6 | 0/6 |
+| fix, qwen3.8-27b | 0/6 | 0/6 |
+
+Both flagged messages were read blind to version (gpt-oss-120b), and both are real merges. Task 86
+glues two short turns ("...the red, half-zipper option.Sounds good, I'll wait."). Task 90 glues many
+turns into one message, ending in a run of repeated confirmations ("Yes.Okay, please go ahead and
+cancel order #W9284598.Yes, please proceed with the cancellation.Yes, go ahead and cancel
+it.Yes.Yes.Yes.Yes.Yes.Yes.Yes.Yes.###STOP###"). Days 1-12 (72 simulations per cell): merged_turns base
+13/72, fix 15/72 with gpt-oss-120b, 0/72 with qwen3.8-27b in both versions; first_turn_stop base 2/72,
+fix 1/72 with gpt-oss-120b, 0 with qwen3.8.
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
