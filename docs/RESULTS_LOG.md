@@ -852,6 +852,30 @@ it.Yes.Yes.Yes.Yes.Yes.Yes.Yes.Yes.###STOP###"). Days 1-12 (72 simulations per c
 13/72, fix 15/72 with gpt-oss-120b, 0/72 with qwen3.8-27b in both versions; first_turn_stop base 2/72,
 fix 1/72 with gpt-oss-120b, 0 with qwen3.8.
 
+## 2026-11-29: RQ3 day 13 (chunk 13/15, tasks 94 and 97)
+
+Base first (odd `k`), 22:06-22:37 IST, started by hand at the author's request right after the
+chunk-12 re-run. The 24 h gate was skipped by backdating `rq3_state/last_attempt`. Before starting,
+the remaining Groq quota was estimated from the simulations of the last 24 h with a 1.3 margin
+(gpt-oss-120b ~190K, qwen3.8-27b ~100K); the author was told the last cell might hit qwen3.8-27b's
+limit. It did not: 24 simulations, 0 infra errors, no rate-limit errors, all ended `user_stop`; all
+four runs resumed without a "run config has changed" warning. All four cells ran on NVIDIA driver
+620.73.
+
+| Cell | merged_turns | first_turn_stop |
+|---|---|---|
+| base, gpt-oss-120b | 2/6 | 2/6 |
+| fix, gpt-oss-120b | 0/6 | 0/6 |
+| base, qwen3.8-27b | 0/6 | 0/6 |
+| fix, qwen3.8-27b | 0/6 | 0/6 |
+
+Both flagged messages were read blind to version (task 94, gpt-oss-120b), and both are real merges of
+several customer turns in the first message, e.g. "...I want that swap done ASAP.My name's Lei Wilson,
+zip 32255. I don't have my email handy right now.The order number is 987654321.Okay, what's the next
+step?###STOP###". Days 1-13 (78 simulations per cell): merged_turns base 15/78, fix 15/78 with
+gpt-oss-120b, 0/78 with qwen3.8-27b in both versions; first_turn_stop base 4/78, fix 1/78 with
+gpt-oss-120b, 0 with qwen3.8.
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
