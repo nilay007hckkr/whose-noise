@@ -1,0 +1,8 @@
+{'messages': 2393, 'both': 39}
+flagged messages per cell: {'base/gpt-oss-120b': 16, 'fix/gpt-oss-120b': 23}
+simulations flagged: ours 36 theirs 36 same set: True
+issue kinds (theirs): {'glued_sentences': 39}
+truncate drops a STOP in 21 flagged messages
+TRUNC ("That's not the right order—I ordered a water bottle and a desk lamp in a different purchase. Can you look up any other r", "That's not the right order—I ordered a water bottle and a desk lamp in a different purchase. Can you look up any other r")
+TRUNC ('Yeah, hi. I need to exchange two things. The water bottle—want a bigger size. And the desk lamp—need a brighter one, pre', 'Yeah, hi. I need to exchange two things. The water bottle—want a bigger size. And the desk lamp—need a brighter one, pre')
+TRUNC ('Yes.Okay, great. How long will it take to get the PayPal refund once I ship the items back? I need this sorted out today', 'Yes.')
