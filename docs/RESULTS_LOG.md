@@ -995,7 +995,9 @@ cell, B = 10,000, seed 20261011):
   stop deciding in 5 and likely deciding in 4; fix 18 flagged, 10 on an expected action, 5 deciding and
   3 likely. The fix removed mostly flags where the stop did not cost a correct action; deciding or
   likely-deciding stops went from 9 to 8.
-- **H3e (exploratory).** No component differs between versions (all CIs of fix - base include 0).
+- **H3e (exploratory).** No variance component or share differs between versions (every fix - base
+  CI for them includes 0). The mean pass rate pooled over both simulators, p_bar, is higher with the
+  fix: +0.092 [0.017, 0.161]. This is exploratory and not a pre-registered decision.
 - **Exploratory (deviation 2026-10-31), without merged-turn or first-turn-stop simulations:** H3a
   -0.155 [-0.292, -0.012] (CI below 0), H3b -0.054 [-0.226, 0.131]. This analysis is exploratory and
   does not change the confirmatory verdict.
