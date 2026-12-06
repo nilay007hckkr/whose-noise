@@ -905,6 +905,59 @@ want to pay with my credit card.Okay, I'm also not sure I have the right email o
 (84 simulations per cell): merged_turns base 15/84, fix 19/84 with gpt-oss-120b, 0/84 with
 qwen3.8-27b in both versions; first_turn_stop base 4/84, fix 3/84 with gpt-oss-120b, 0 with qwen3.8.
 
+## 2026-12-06 and 2026-12-07: RQ3 day 15 (chunk 15/15, task 102); network failure, 7 re-runs; RQ3 collection complete
+
+Base first (odd `k`), 2026-12-06 12:11-13:23 IST, started by hand at the author's request right after
+the chunk-14 re-run. The 24 h gate was skipped by backdating `rq3_state/last_attempt`; the remaining
+qwen3.8-27b quota was estimated at ~160K. Base with gpt-oss-120b (3 simulations) and the first two
+base × qwen3.8-27b simulations finished. From 13:01 every Groq call failed with "SSL:
+CERTIFICATE_VERIFY_FAILED ... self-signed certificate in certificate chain": the laptop had joined a
+network that intercepts TLS. The handshake failed before any request was sent. Base × qwen3.8-27b
+trial 3 and all of fix (3 per simulator) were saved as `infrastructure_error`. Infra errors before
+re-runs (section 8): base × qwen3.8-27b 1/3, fix × gpt-oss-120b 3/3, fix × qwen3.8-27b 3/3, base ×
+gpt-oss-120b 0/3. No rate-limit errors.
+
+Re-run (extra attempt 1 of 3), 2026-12-07 00:28-01:39 IST, started by hand at the author's request,
+gate backdated. Before starting, the Groq certificate chain was checked (Google Trust Services,
+verify OK) and the remaining quota was estimated (gpt-oss-120b ~180K, qwen3.8-27b ~130K). All 7
+completed, 0 infra errors, no rate-limit or certificate errors. Fix ran entirely on 2026-12-07 and base
+mostly on 2026-12-06, so this chunk breaks section 14's same-day blocking, as on day 6. All 12 ended
+`user_stop`; no run printed a "run config has changed" warning. All cells ran on NVIDIA driver 620.73.
+
+| Cell | merged_turns | first_turn_stop |
+|---|---|---|
+| base, gpt-oss-120b | 1/3 | 0/3 |
+| fix, gpt-oss-120b | 1/3 | 0/3 |
+| base, qwen3.8-27b | 0/3 | 0/3 |
+| fix, qwen3.8-27b | 0/3 | 0/3 |
+
+All 3 flagged messages (2 simulations, gpt-oss-120b) were read blind to version, and all are real
+merges: "...still with the HEPA filter. That's it.My name's Noah Ito.The address is the same one...",
+"...Go ahead and make those updates.Okay, sounds good. Let me know once it's all updated.", and one
+turn written twice in a row ("...Otherwise I'm good.Alright, got it. Thanks for sorting that
+out..."). Days 1-15 (87 simulations per cell): merged_turns base 16/87, fix 20/87 with gpt-oss-120b,
+0/87 with qwen3.8-27b in both versions; first_turn_stop base 4/87, fix 3/87 with gpt-oss-120b, 0 with
+qwen3.8.
+
+**RQ3 collection complete (2026-12-07 01:39 IST).** All four cells hold 87 valid simulations (29 tasks
+× 3 trials), 348 in all. Every infrastructure error was replaced by a valid re-run on extra attempt 1;
+no cell needed a second extra attempt and no task was dropped (section 8). Things to carry into the
+analysis write-up:
+
+- Infra errors before re-runs came from Groq's qwen3.8-27b daily limit (chunks 4, 7, 10 and 14), a
+  laptop shutdown (chunk 6), a reboot during a pause (chunk 12, no simulation saved), and a
+  TLS-intercepting network (chunk 15).
+- Section 14's same-day blocking was broken for part or all of chunks 4, 6, 7, 10, 14 and 15. In each
+  case base and fix still ran on the same commits, machine, agent build and flags.
+- The NVIDIA userspace changed from 620.70 to 620.73 during chunk 12. Base × qwen3.8-27b of chunk 12
+  and every cell of chunks 13-15 ran on 620.73.
+- Two blinding slips: per-version turn and token counts for tasks 27 and 32 (day 4), and one cell's
+  running mean reward (fix × gpt-oss-120b, day 10; not recorded here).
+- The daily check prints each cell's merged_turns count next to the version-hidden flag list. On days
+  when every flag came from one cell, the version could be deduced, and the day entries above pair
+  the quotes with those tables. The end-of-study blind labelling should therefore be done by an agent
+  that has seen only the blind sheet.
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
