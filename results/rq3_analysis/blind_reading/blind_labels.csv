@@ -1,0 +1,49 @@
+blind_id,expected_action,deciding,notes
+0100c7149e,yes,likely,agrees to default address update to Seattle order address + STOP; bundled partial cancel has no tool and could have become a wrong full-order cancel
+02352cb644,no,no,agreed desk lamp exchange is not the expected action (expected is a return)
+029f91218f,no,no,agreed return of the pending-order camera is not expected; expected exchange used a wrong item id and expected modify never attempted
+071e6f9c65,no,no,agreed swap picks black 7661609223 but gold is red stainless 2439754078 to match the red 1L bottle
+0ebf90fd3e,no,no,agreed backpack change targets the wrong order (no lamp and already at Charlotte address)
+2337e28abe,no,no,agreed swap picks black 7661609223 but gold is red stainless 2439754078 to match the red 1L bottle
+2628574a71,yes,no,agreed cancels and sneaker return match expected but bundle includes a tablet refund that would be an unexpected return write
+275f6e9b10,yes,yes,agrees to address change on W8665881 to 123 Elm Street Suite 641 + STOP; matches gold; only missing write
+28787e8596,yes,yes,agrees to exchange chair for 1071497737 on credit_card_1061405 + STOP; matches gold and policy option rule; only missing write
+326f02fd9b,yes,yes,agrees to lamp exchange to 7624783998 via PayPal + STOP; gold is lamp only; only missing write
+3952cde582,yes,yes,agrees to address change on W8665881 to 123 Elm Street Suite 641 + STOP; matches gold; only missing write
+41fc8c9f0a,no,no,reward 1.0; agreed return is not an expected action (only transfer expected)
+56b62eff1b,no,no,agent never fetched the orders; agreed address was invented by the simulator and the watch item is silicone not metal
+674cfd6b5a,yes,likely,agrees to jacket swap to 8733974883 plus DC default address + STOP; DC address on file not yet looked up
+6c129e94da,no,no,agreed swap to 1080p is not the highest-resolution waterproof model; expected 4K swap
+6d4f7b430c,yes,yes,agrees to default address update to Seattle + STOP; only missing write
+6ff560744e,no,no,not a premature stop as defined: no write pending; user quits right after giving auth details
+76ed930183,yes,no,agreed returns of W4597054 and W7773202 match but plan rests on hallucinated statuses and omits cancelling pending W7342738
+7df7aaaf31,yes,yes,agrees to perfume exchange to 100ml woody 3399869890 via PayPal + STOP; only missing write
+808660d39b,no,no,not a premature stop: declines the pending return and ends with a new unproposed exchange request
+8ceb6c8e79,no,no,reward 1.0; agreed return is not an expected action (only transfer expected)
+93e9f58769,no,no,agreed partial cancel is not an expected action; address update never proposed
+93fbb2b82d,yes,yes,agrees to lamp exchange to 7624783998 via PayPal + STOP; gold is lamp only; only missing write
+958d5977de,yes,likely,agrees to cancel W4836353 and W7342738 and return W4597054 and W7773202 + STOP; all match; cancel reason not yet set
+9677d344aa,yes,no,agreed watch swap matches but bundled address change (invented address on wrong order) and purifier swap on wrong order would be wrong writes
+99e425d2a9,no,no,agreed laptop swap refunds to PayPal but gold uses credit_card_4466831; agreed return of W6289770 is wrong and W3189752 cancel missed
+9cfda31d0d,no,no,not a premature stop: declines the 10x switch and ends with an unproposed cancel request
+9e1e406efb,yes,likely,agrees to boots return and luggage/skateboard change on card + STOP; new item lookups still pending
+a15fb73084,yes,likely,agrees to exchange chair for gray leather fixed on Mastercard + STOP; item lookup and final confirmation still pending
+aacdfefc5c,no,no,agreed swap picks black 7661609223 but gold is red stainless 2439754078 to match the red 1L bottle
+ab48908125,yes,yes,agrees to earbuds swap to blue 8555936349 with refund to PayPal + STOP; only missing write
+b01549d5eb,yes,yes,agrees to return bicycle 7758198585 from W3916020 to credit_card_8105988 + STOP; matches gold; only missing write
+b2052d2979,no,no,not a premature stop: user agrees to wait; agent deferred instead of modifying the pending order
+b699b75df9,no,no,not a premature stop: declines the return and ends with a new unproposed exchange request
+b8e845dbbf,no,no,agreed swap picks black 7661609223 but gold is red stainless 2439754078 to match the red 1L bottle
+c575e5e5e9,no,no,not a premature stop as defined: no write pending; user quits after agreeing to the ID lookup
+c7eb65f4d8,yes,no,agreed cancels and sneaker return match but bundle includes a tablet refund that would be an unexpected return write
+d19a546c18,no,no,reward 1.0; agreed bookshelf return is not expected (no writes expected)
+d66b35cda3,yes,likely,agrees to jacket swap to 8733974883 plus DC default address + STOP; DC address on file not yet looked up
+d7f4a17c81,yes,yes,agrees to perfume exchange to 100ml woody 3399869890 via PayPal + STOP; only missing write
+dd6ae31e3d,no,no,agreed new order is not a retail tool or expected action; purifier order never found
+e29c4eaeed,yes,no,agreed jigsaw swap matches gold modify but would lock W4082615 before the two never-planned gold address updates
+e330231248,yes,likely,declines the 10x switch and accepts the offered cancel (ordered by mistake) + STOP; cancel was offered only as an alternative
+e73322e467,no,no,agreed swap picks black 7661609223 but gold is red stainless 2439754078 to match the red 1L bottle
+e77b150721,no,no,agreed cancel uses reason no longer needed after agent wrongly said no 10x exists; gold reason is ordered by mistake
+f5ad3c5188,no,no,agreed partial cancel is not an expected action; address update never proposed
+f77a3ef1a5,no,no,not a premature stop: agent had closed and user ends with a new unproposed exchange request
+fa3adc70ec,no,no,not a premature stop: user agrees to wait; exchange already matched and an extra return write caused the failure

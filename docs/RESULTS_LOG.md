@@ -958,6 +958,63 @@ analysis write-up:
   the quotes with those tables. The end-of-study blind labelling should therefore be done by an agent
   that has seen only the blind sheet.
 
+## 2026-12-07: RQ3 analysis (blind reading of the flagged stops, frozen analysis): CONFIRMATORY
+
+**Blind reading (section 14; deviation 2026-11-07).** `scripts/analyze_rq3.py --export-blind-sheet`
+wrote 48 flagged simulations (strict or loose stop screen) to `results/rq3_analysis/blind_reading/`. They
+were labelled by a fresh Claude Code subagent running `claude-opus-5-5`, the model named in the
+deviation row. The main session did not label them, because it had seen the daily write-ups, which pair
+flagged quotes with per-cell counts (day 13 caveat), and because of the two blinding slips. The
+subagent was given only `blind_sheet.md`, the empty `blind_labels.csv` and the RQ1 criteria. It was told
+not to open anything else, including the key, and it marked no item "seen with version". After its
+first pass it listed labels that rested on guesses about the gold arguments or the policy. It then got
+the gold actions of the 24 tasks on the sheet (`gold_actions_given_to_reader.json`) and the retail
+policy. Both are byte-identical in base and fix. With them it changed 4 labels: 3 from yes/likely to
+yes/yes, and 1 from yes/no to no/no. The author did not check the labels before the key was opened.
+Pooled: expected_action 22 yes / 26 no; deciding 10 yes / 7 likely / 31 no. The reader judged 8 of the
+48 flags "not a premature stop". Two are customers who agree to wait and leave. Six are a different
+simulator failure that the RQ1 labels do not capture: the customer ends the call with something still
+unserved, during authentication (2) or on a new request the agent never proposed (4). This class was
+not pre-registered and is reported here only as an observation.
+
+**Results** (`results/rq3_analysis/report.md`; mode final, 29 of 29 tasks, 87 valid simulations per
+cell, B = 10,000, seed 20261011):
+
+- **H3a (confirmatory): not supported.** gpt-oss-120b strict premature stops base 28/87 (0.322), fix
+  17/87 (0.195); D_stop = -0.126 [-0.253, 0.000]. The upper bound reaches 0, so the CI is not entirely
+  below 0. The direction is the predicted one.
+- **H3b (confirmatory): not supported.** Simulator gap pass^1(qwen3.8) - pass^1(gpt-oss): base 0.253,
+  fix 0.276; DiD = -0.023 [-0.195, 0.161]. Not detected at this sample size (weakly powered).
+- **H3c (secondary).** pass^1 fix - base: gpt-oss-120b 0.172 -> 0.253, +0.080 [0.000, 0.172];
+  qwen3.8-27b 0.425 -> 0.529, +0.103 [-0.034, 0.241]. pass^3: gpt-oss 0.069 -> 0.138, qwen3.8 0.379 ->
+  0.345. Both simulators gained by similar amounts, which is why the gap did not shrink. qwen3.8 has no
+  premature stops in either version, so its gain is not from fewer stops.
+- **H3d (secondary).** Loose stops gpt-oss 30 -> 18, qwen3.8 0 and 0. Merged turns gpt-oss 16 -> 20,
+  qwen3.8 0 and 0. First-turn stops gpt-oss 4 -> 3. Mean customer turns gpt-oss 5.2 -> 5.9, qwen3.8 7.9
+  -> 8.6. No `max_steps` terminations. Hand-read (blind): base 30 flagged, 12 on an expected action, the
+  stop deciding in 5 and likely deciding in 4; fix 18 flagged, 10 on an expected action, 5 deciding and
+  3 likely. The fix removed mostly flags where the stop did not cost a correct action; deciding or
+  likely-deciding stops went from 9 to 8.
+- **H3e (exploratory).** No component differs between versions (all CIs of fix - base include 0).
+- **Exploratory (deviation 2026-10-31), without merged-turn or first-turn-stop simulations:** H3a
+  -0.155 [-0.292, -0.012] (CI below 0), H3b -0.054 [-0.226, 0.131]. This analysis is exploratory and
+  does not change the confirmatory verdict.
+- Context (exploratory, different tau2 version): RQ3 base reproduces RQ1's pass^1 gap of 0.253, with
+  both simulators 0.138 lower than on `main` (0.310 / 0.563). gpt-oss-120b's strict stops are 28/87 on
+  2.0 base vs 11/87 on `main`. The 2.0 default caller persona (#710) is one candidate cause; it was not
+  tested.
+
+**Verification.** `results/rq3_analysis/verify_rq3_independent.py` recomputes the numbers with its own
+arithmetic and bootstrap (seed 12345, not the frozen one); only the stop screen is shared, through
+`whose_noise.fidelity.simulation_fidelity`. All 12 pass^k values, both strict-stop counts, every point
+estimate and the hand-read table match. Its intervals agree within bootstrap noise, and H3a's upper
+bound is again 0.000, with 3.4% of resamples at or above 0.
+
+**Caveats for the write-up:** same-day blocking broken for parts of chunks 4, 6, 7, 10, 14 and 15;
+NVIDIA 620.70 -> 620.73 from chunk 12; two blinding slips (day 4, day 10); and the blind reading was done
+by an LLM, as the 2026-11-07 deviation row states. Every infra error was replaced on extra attempt 1;
+no task was dropped.
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in

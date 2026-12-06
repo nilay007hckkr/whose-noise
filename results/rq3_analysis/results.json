@@ -1,0 +1,1186 @@
+{
+  "schema": "whose_noise.rq3_analysis/v1",
+  "analysis_timestamp": "2026-12-07T01:56:13.887495+05:30",
+  "inputs": {
+    "base/gpt-oss-120b": {
+      "path": "/home/nj/NILAY/Reaserch/tau2-bench-v2-base/data/simulations/rq3base_qwen4b_gptoss120b_test-nonl_t3_s300_ce7e638",
+      "run_name": "rq3base_qwen4b_gptoss120b_test-nonl_t3_s300_ce7e638",
+      "sha256": "6c22d67ab614899cb1f304b872c5fe63b4df24ddb8b5ca0feecf3f37f8e4f1a3",
+      "git_commit": "7aad81c37a3a78b4ed3e4866769f851400c64415"
+    },
+    "base/qwen3.8-27b": {
+      "path": "/home/nj/NILAY/Reaserch/tau2-bench-v2-base/data/simulations/rq3base_qwen4b_qwen3.8-27b_test-nonl_t3_s300_cd30908",
+      "run_name": "rq3base_qwen4b_qwen3.8-27b_test-nonl_t3_s300_cd30908",
+      "sha256": "2ddc3c2bf256ed193b2980300c7c69c516ce608a8703c1df2e8aa7371b2453da",
+      "git_commit": "7aad81c37a3a78b4ed3e4866769f851400c64415"
+    },
+    "fix/gpt-oss-120b": {
+      "path": "/home/nj/NILAY/Reaserch/tau2-bench-v2-fix/data/simulations/rq3fix_qwen4b_gptoss120b_test-nonl_t3_s300_ce7e638",
+      "run_name": "rq3fix_qwen4b_gptoss120b_test-nonl_t3_s300_ce7e638",
+      "sha256": "53ede46e9666571360766424f483bbbc382b0df25d288b3c369fbe3027b02ffc",
+      "git_commit": "2fb1ca5c2046ac6650d40ddb8c0c870a4696d6fa"
+    },
+    "fix/qwen3.8-27b": {
+      "path": "/home/nj/NILAY/Reaserch/tau2-bench-v2-fix/data/simulations/rq3fix_qwen4b_qwen3.8-27b_test-nonl_t3_s300_cd30908",
+      "run_name": "rq3fix_qwen4b_qwen3.8-27b_test-nonl_t3_s300_cd30908",
+      "sha256": "e91b5be5e558af2fc759128999770726159d73e951a285f65ff0c8f02404f370",
+      "git_commit": "2fb1ca5c2046ac6650d40ddb8c0c870a4696d6fa"
+    }
+  },
+  "settings": {
+    "n_boot": 10000,
+    "seed": 20261011,
+    "alpha": 0.05,
+    "reps": 3
+  },
+  "prereg": {
+    "head_ref": "refs/heads/main",
+    "head_commit": "3b8208020a75bf5160921cd710d61b476c29da40",
+    "tag": "prereg-v3",
+    "tag_commit": "652b76561d0ec183691cd2ff911f799d167938b3",
+    "head_is_tag": false,
+    "note": "read from .git files without running git; uncommitted changes are not visible this way (the sha256 of the analysis code is recorded instead)"
+  },
+  "code_sha256": {
+    "scripts/analyze_rq3.py": "3d03fba2f376c67f2cd36176b2ea84b71589423fd8fee8ac67dc89ec83bf94c5",
+    "scripts/analyze_rq1.py": "7e7607e9ded5e50909ea129346952cb64999463cc4fc19f715ea40aeb2336d9d",
+    "src/whose_noise/metrics.py": "afecb81c70a6fe3a14d62fee8efdbe01a383d41922a6f5c3d937ba9d97589e56",
+    "src/whose_noise/variance.py": "837390b6413166f244cb5e5b66f448ace419759309b0a1a1b61345c504c97002",
+    "src/whose_noise/tau2_results.py": "0d739004fa8f181b31d19b50406be27005b2e3467f78db7f72900243cb2bdcd0",
+    "src/whose_noise/fidelity.py": "6fc9f26878429f160758e30ad269b29a640bb8f4f226ae36250a1ac842ce3c4c"
+  },
+  "python": "3.13.18",
+  "protocol_warnings": [],
+  "section8": {
+    "mode": "final",
+    "n_planned": 29,
+    "analysed_tasks": [
+      "5",
+      "9",
+      "12",
+      "17",
+      "18",
+      "26",
+      "27",
+      "32",
+      "33",
+      "42",
+      "49",
+      "51",
+      "53",
+      "55",
+      "56",
+      "61",
+      "64",
+      "65",
+      "71",
+      "74",
+      "77",
+      "79",
+      "86",
+      "90",
+      "94",
+      "97",
+      "100",
+      "101",
+      "102"
+    ],
+    "dropped_tasks": [],
+    "pending_tasks": [],
+    "awaiting_rerun_tasks": [],
+    "extra_tasks_ignored": [],
+    "per_task": [
+      {
+        "task_id": "5",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "9",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "12",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "17",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "18",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "26",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "27",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "32",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "33",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "42",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "49",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "51",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "53",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "55",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "56",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "61",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "64",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "65",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "71",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "74",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "77",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "79",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "86",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "90",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "94",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "97",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "100",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "101",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      },
+      {
+        "task_id": "102",
+        "status": "complete",
+        "cells": {
+          "base/gpt-oss-120b": "complete",
+          "base/qwen3.8-27b": "complete",
+          "fix/gpt-oss-120b": "complete",
+          "fix/qwen3.8-27b": "complete"
+        }
+      }
+    ]
+  },
+  "confirmatory": {
+    "H3a": {
+      "estimate": -0.12643678160919541,
+      "ci_low": -0.25287356321839083,
+      "ci_high": 3.828355257328126e-18,
+      "n_tasks": 29,
+      "rate_base": 0.3218390804597702,
+      "rate_fix": 0.1954022988505747,
+      "rule": "95% CI entirely below 0",
+      "supported": false
+    },
+    "H3b": {
+      "estimate": -0.02298850574712643,
+      "ci_low": -0.19540229885057467,
+      "ci_high": 0.16091954022988503,
+      "n_tasks": 29,
+      "gap_base": 0.25287356321839083,
+      "gap_fix": 0.27586206896551724,
+      "rule": "lower bound of the 95% CI > 0",
+      "supported": false
+    },
+    "H3c": {
+      "gpt-oss-120b": {
+        "estimate": 0.08045977011494253,
+        "ci_low": 1.914177628664063e-18,
+        "ci_high": 0.1724137931034483,
+        "n_tasks": 29,
+        "pass1_base": 0.17241379310344823,
+        "pass1_fix": 0.2528735632183908
+      },
+      "qwen3.8-27b": {
+        "estimate": 0.10344827586206898,
+        "ci_low": -0.03448275862068966,
+        "ci_high": 0.2413793103448276,
+        "n_tasks": 29,
+        "pass1_base": 0.42528735632183906,
+        "pass1_fix": 0.528735632183908
+      }
+    }
+  },
+  "pass_k": {
+    "base/gpt-oss-120b": {
+      "n_tasks": 29,
+      "pass^1": {
+        "estimate": 0.17241379310344823,
+        "ci_low": 0.06896551724137931,
+        "ci_high": 0.28735632183908044
+      },
+      "pass^2": {
+        "estimate": 0.09195402298850575,
+        "ci_low": 0.011494252873563218,
+        "ci_high": 0.1954022988505747
+      },
+      "pass^3": {
+        "estimate": 0.06896551724137931,
+        "ci_low": 0.0,
+        "ci_high": 0.1724137931034483
+      }
+    },
+    "base/qwen3.8-27b": {
+      "n_tasks": 29,
+      "pass^1": {
+        "estimate": 0.42528735632183906,
+        "ci_low": 0.25287356321839083,
+        "ci_high": 0.5977011494252873
+      },
+      "pass^2": {
+        "estimate": 0.39080459770114945,
+        "ci_low": 0.21839080459770113,
+        "ci_high": 0.5632183908045978
+      },
+      "pass^3": {
+        "estimate": 0.3793103448275862,
+        "ci_low": 0.20689655172413793,
+        "ci_high": 0.5517241379310345
+      }
+    },
+    "fix/gpt-oss-120b": {
+      "n_tasks": 29,
+      "pass^1": {
+        "estimate": 0.2528735632183908,
+        "ci_low": 0.1264367816091954,
+        "ci_high": 0.40229885057471254
+      },
+      "pass^2": {
+        "estimate": 0.1839080459770115,
+        "ci_low": 0.06896551724137931,
+        "ci_high": 0.32183908045977005
+      },
+      "pass^3": {
+        "estimate": 0.13793103448275862,
+        "ci_low": 0.034482758620689655,
+        "ci_high": 0.27586206896551724
+      }
+    },
+    "fix/qwen3.8-27b": {
+      "n_tasks": 29,
+      "pass^1": {
+        "estimate": 0.528735632183908,
+        "ci_low": 0.37931034482758613,
+        "ci_high": 0.67816091954023
+      },
+      "pass^2": {
+        "estimate": 0.41379310344827586,
+        "ci_low": 0.2528735632183908,
+        "ci_high": 0.5749999999999958
+      },
+      "pass^3": {
+        "estimate": 0.3448275862068966,
+        "ci_low": 0.1724137931034483,
+        "ci_high": 0.5172413793103449
+      }
+    }
+  },
+  "H3d": {
+    "base/gpt-oss-120b": {
+      "valid_simulations": 87,
+      "premature_stop": {
+        "count": 28,
+        "n": 87,
+        "rate": 0.3218390804597701,
+        "ci_low": 0.23300721388145026,
+        "ci_high": 0.42573890928254654
+      },
+      "stop_after_unexecuted_confirmation": {
+        "count": 30,
+        "n": 87,
+        "rate": 0.3448275862068966,
+        "ci_low": 0.25342661173559033,
+        "ci_high": 0.44935226972982634
+      },
+      "merged_turns": {
+        "count": 16,
+        "n": 87,
+        "rate": 0.1839080459770115,
+        "ci_low": 0.11649466965641425,
+        "ci_high": 0.2780549036990641
+      },
+      "first_turn_stop": {
+        "count": 4,
+        "n": 87,
+        "rate": 0.04597701149425287,
+        "ci_low": 0.018022688467086913,
+        "ci_high": 0.11233033507987294
+      },
+      "transfer_requested_by_customer": {
+        "count": 21,
+        "n": 87,
+        "rate": 0.2413793103448276,
+        "ci_low": 0.16364163157594577,
+        "ci_high": 0.340989837533082
+      },
+      "max_steps": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "customer_turns_mean": 5.195402298850575,
+      "termination_reasons": {
+        "user_stop": 87
+      },
+      "infra_errors_in_file": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      }
+    },
+    "base/qwen3.8-27b": {
+      "valid_simulations": 87,
+      "premature_stop": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "stop_after_unexecuted_confirmation": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "merged_turns": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "first_turn_stop": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "transfer_requested_by_customer": {
+        "count": 18,
+        "n": 87,
+        "rate": 0.20689655172413793,
+        "ci_low": 0.13507359604160085,
+        "ci_high": 0.30350873561529723
+      },
+      "max_steps": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "customer_turns_mean": 7.862068965517241,
+      "termination_reasons": {
+        "user_stop": 87
+      },
+      "infra_errors_in_file": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      }
+    },
+    "fix/gpt-oss-120b": {
+      "valid_simulations": 87,
+      "premature_stop": {
+        "count": 17,
+        "n": 87,
+        "rate": 0.19540229885057472,
+        "ci_low": 0.1257338159889031,
+        "ci_high": 0.2908321365172852
+      },
+      "stop_after_unexecuted_confirmation": {
+        "count": 18,
+        "n": 87,
+        "rate": 0.20689655172413793,
+        "ci_low": 0.13507359604160085,
+        "ci_high": 0.30350873561529723
+      },
+      "merged_turns": {
+        "count": 20,
+        "n": 87,
+        "rate": 0.22988505747126436,
+        "ci_low": 0.1540323171068242,
+        "ci_high": 0.3285827728514936
+      },
+      "first_turn_stop": {
+        "count": 3,
+        "n": 87,
+        "rate": 0.034482758620689655,
+        "ci_low": 0.011795820527505975,
+        "ci_high": 0.09654082386874399
+      },
+      "transfer_requested_by_customer": {
+        "count": 18,
+        "n": 87,
+        "rate": 0.20689655172413793,
+        "ci_low": 0.13507359604160085,
+        "ci_high": 0.30350873561529723
+      },
+      "max_steps": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "customer_turns_mean": 5.862068965517241,
+      "termination_reasons": {
+        "user_stop": 87
+      },
+      "infra_errors_in_file": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      }
+    },
+    "fix/qwen3.8-27b": {
+      "valid_simulations": 87,
+      "premature_stop": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "stop_after_unexecuted_confirmation": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "merged_turns": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "first_turn_stop": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "transfer_requested_by_customer": {
+        "count": 18,
+        "n": 87,
+        "rate": 0.20689655172413793,
+        "ci_low": 0.13507359604160085,
+        "ci_high": 0.30350873561529723
+      },
+      "max_steps": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      },
+      "customer_turns_mean": 8.586206896551724,
+      "termination_reasons": {
+        "user_stop": 87
+      },
+      "infra_errors_in_file": {
+        "count": 0,
+        "n": 87,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.04228750694412034
+      }
+    }
+  },
+  "H3e": {
+    "base": {
+      "n_tasks": 29,
+      "n_simulators": 2,
+      "n_reps": 3,
+      "simulators": {
+        "groq/openai/gpt-oss-120b": "gpt-oss-120b",
+        "groq/qwen/qwen3.8-27b": "qwen3.8-27b"
+      },
+      "p_bar": {
+        "estimate": 0.2988505747126437,
+        "ci_low": 0.1781609195402299,
+        "ci_high": 0.42528735632183906
+      },
+      "components": {
+        "task": {
+          "raw": 0.08278598795840174,
+          "ci_low": 0.028735632183908028,
+          "ci_high": 0.13246100164203609,
+          "frac_boot_nonpositive": 0.0002,
+          "ci_excludes_zero": true,
+          "truncated": 0.08278598795840174,
+          "share_truncated": 0.3624925104853205,
+          "share_truncated_ci_low": 0.14019642746579147,
+          "share_truncated_ci_high": 0.5833333333333333,
+          "share_untruncated": 0.3624925104853205,
+          "share_untruncated_ci_low": 0.14019642746579147,
+          "share_untruncated_ci_high": 0.5833333333333333
+        },
+        "simulator": {
+          "raw": 0.029282977558839615,
+          "ci_low": 0.005336617405582921,
+          "ci_high": 0.07731253420908596,
+          "frac_boot_nonpositive": 0.0008,
+          "ci_excludes_zero": true,
+          "truncated": 0.029282977558839615,
+          "share_truncated": 0.1282204913121629,
+          "share_truncated_ci_low": 0.028495488492255895,
+          "share_truncated_ci_high": 0.2877155172413793,
+          "share_untruncated": 0.1282204913121629,
+          "share_untruncated_ci_low": 0.028495488492255895,
+          "share_untruncated_ci_high": 0.2877155172413793,
+          "note": "reported, not interpreted: with S = 2 simulators the task bootstrap treats them as fixed and this interval under-covers (PREREGISTRATION section 7 step 3)"
+        },
+        "task_x_simulator": {
+          "raw": 0.05883962780514506,
+          "ci_low": 0.020799124247400113,
+          "ci_high": 0.09154351395730703,
+          "frac_boot_nonpositive": 0.0008,
+          "ci_excludes_zero": true,
+          "truncated": 0.05883962780514506,
+          "share_truncated": 0.2576393049730378,
+          "share_truncated_ci_low": 0.09767839766116662,
+          "share_truncated_ci_high": 0.422389582698751,
+          "share_untruncated": 0.2576393049730378,
+          "share_untruncated_ci_low": 0.09767839766116662,
+          "share_untruncated_ci_high": 0.422389582698751
+        },
+        "residual": {
+          "raw": 0.057471264367816105,
+          "ci_low": 0.028735632183908046,
+          "ci_high": 0.09195402298850576,
+          "frac_boot_nonpositive": 0.0,
+          "ci_excludes_zero": true,
+          "truncated": 0.057471264367816105,
+          "share_truncated": 0.2516476932294788,
+          "share_truncated_ci_low": 0.12675801491700509,
+          "share_truncated_ci_high": 0.41510017025444873,
+          "share_untruncated": 0.2516476932294788,
+          "share_untruncated_ci_low": 0.12675801491700509,
+          "share_untruncated_ci_high": 0.41532756489493206
+        }
+      },
+      "sum_of_raw_components": 0.22837985769020253,
+      "p_bar_times_1_minus_p_bar": 0.20953890870656625,
+      "cell_flip_rate": {
+        "estimate": 0.1724137931034483,
+        "ci_low": 0.08620689655172414,
+        "ci_high": 0.27586206896551724
+      },
+      "flip_rate_mixed_tasks": 0.2,
+      "within_cell_disagreement": {
+        "estimate": 0.11494252873563217,
+        "ci_low": 0.057471264367816084,
+        "ci_high": 0.1839080459770115
+      },
+      "between_simulator_disagreement": {
+        "estimate": 0.29118773946360155,
+        "ci_low": 0.16475095785440616,
+        "ci_high": 0.4329501915708812
+      },
+      "excess_between_disagreement": {
+        "estimate": 0.1762452107279694,
+        "ci_low": 0.061302681992337196,
+        "ci_high": 0.314176245210728
+      },
+      "simulator_means": {
+        "gpt-oss-120b": 0.1724137931034483,
+        "qwen3.8-27b": 0.42528735632183906
+      },
+      "flip_rate_by_task": {
+        "5": 0.0,
+        "9": 0.5,
+        "12": 0.0,
+        "17": 0.5,
+        "18": 0.0,
+        "26": 0.0,
+        "27": 0.0,
+        "32": 0.0,
+        "33": 0.0,
+        "42": 0.0,
+        "49": 0.0,
+        "51": 0.0,
+        "53": 0.0,
+        "55": 0.5,
+        "56": 0.0,
+        "61": 0.5,
+        "64": 0.0,
+        "65": 0.0,
+        "71": 0.5,
+        "74": 0.0,
+        "77": 0.5,
+        "79": 0.0,
+        "86": 0.0,
+        "90": 0.5,
+        "94": 0.5,
+        "97": 1.0,
+        "100": 0.0,
+        "101": 0.0,
+        "102": 0.0
+      },
+      "labels": {
+        "excess_between_disagreement": "exploratory (not in the RQ1 analysis plan)",
+        "flip_rate_mixed_tasks": "exploratory (not in the RQ1 analysis plan)"
+      }
+    },
+    "fix": {
+      "n_tasks": 29,
+      "n_simulators": 2,
+      "n_reps": 3,
+      "simulators": {
+        "groq/openai/gpt-oss-120b": "gpt-oss-120b",
+        "groq/qwen/qwen3.8-27b": "qwen3.8-27b"
+      },
+      "p_bar": {
+        "estimate": 0.39080459770114945,
+        "ci_low": 0.2757183908045978,
+        "ci_high": 0.5114942528735632
+      },
+      "components": {
+        "task": {
+          "raw": 0.05993431855500823,
+          "ci_low": -0.00027367268746577276,
+          "ci_high": 0.1179563492063491,
+          "frac_boot_nonpositive": 0.0258,
+          "ci_excludes_zero": false,
+          "truncated": 0.05993431855500823,
+          "share_truncated": 0.23125659978880683,
+          "share_truncated_ci_low": 0.0,
+          "share_truncated_ci_high": 0.4633562437059413,
+          "share_untruncated": 0.23125659978880683,
+          "share_untruncated_ci_low": -0.0013062043293622077,
+          "share_untruncated_ci_high": 0.4646009503534631
+        },
+        "simulator": {
+          "raw": 0.03448275862068965,
+          "ci_low": 0.0030103995621237048,
+          "ci_high": 0.09154693486590036,
+          "frac_boot_nonpositive": 0.0093,
+          "ci_excludes_zero": true,
+          "truncated": 0.03448275862068965,
+          "share_truncated": 0.13305174234424497,
+          "share_truncated_ci_low": 0.013202870539389372,
+          "share_truncated_ci_high": 0.32035945271927535,
+          "share_untruncated": 0.13305174234424497,
+          "share_untruncated_ci_low": 0.013202870539389372,
+          "share_untruncated_ci_high": 0.3215985572313742,
+          "note": "reported, not interpreted: with S = 2 simulators the task bootstrap treats them as fixed and this interval under-covers (PREREGISTRATION section 7 step 3)"
+        },
+        "task_x_simulator": {
+          "raw": 0.07279693486590037,
+          "ci_low": 0.01970443349753695,
+          "ci_high": 0.1234263820470717,
+          "frac_boot_nonpositive": 0.0024,
+          "ci_excludes_zero": true,
+          "truncated": 0.07279693486590037,
+          "share_truncated": 0.28088701161562823,
+          "share_truncated_ci_low": 0.07955285295746971,
+          "share_truncated_ci_high": 0.4862825005662274,
+          "share_untruncated": 0.28088701161562823,
+          "share_untruncated_ci_low": 0.07955285295746971,
+          "share_untruncated_ci_high": 0.48915710399905965
+        },
+        "residual": {
+          "raw": 0.09195402298850576,
+          "ci_low": 0.05172413793103448,
+          "ci_high": 0.13218390804597704,
+          "frac_boot_nonpositive": 0.0,
+          "ci_excludes_zero": true,
+          "truncated": 0.09195402298850576,
+          "share_truncated": 0.35480464625132,
+          "share_truncated_ci_low": 0.19790511164967714,
+          "share_truncated_ci_high": 0.5358480533810676,
+          "share_untruncated": 0.35480464625132,
+          "share_untruncated_ci_low": 0.19790511164967714,
+          "share_untruncated_ci_high": 0.5394124302338903
+        }
+      },
+      "sum_of_raw_components": 0.259168035030104,
+      "p_bar_times_1_minus_p_bar": 0.2380763641167922,
+      "cell_flip_rate": {
+        "estimate": 0.27586206896551724,
+        "ci_low": 0.15517241379310345,
+        "ci_high": 0.39655172413793105
+      },
+      "flip_rate_mixed_tasks": 0.375,
+      "within_cell_disagreement": {
+        "estimate": 0.1839080459770115,
+        "ci_low": 0.10344827586206896,
+        "ci_high": 0.264367816091954
+      },
+      "between_simulator_disagreement": {
+        "estimate": 0.39846743295019155,
+        "ci_low": 0.2643678160919541,
+        "ci_high": 0.5325670498084292
+      },
+      "excess_between_disagreement": {
+        "estimate": 0.21455938697318006,
+        "ci_low": 0.0804597701149426,
+        "ci_high": 0.36015325670498094
+      },
+      "simulator_means": {
+        "gpt-oss-120b": 0.25287356321839083,
+        "qwen3.8-27b": 0.5287356321839081
+      },
+      "flip_rate_by_task": {
+        "5": 0.0,
+        "9": 0.5,
+        "12": 0.0,
+        "17": 0.0,
+        "18": 0.0,
+        "26": 0.5,
+        "27": 0.0,
+        "32": 0.0,
+        "33": 0.0,
+        "42": 0.0,
+        "49": 1.0,
+        "51": 0.5,
+        "53": 0.0,
+        "55": 0.0,
+        "56": 0.5,
+        "61": 0.0,
+        "64": 0.0,
+        "65": 0.0,
+        "71": 0.0,
+        "74": 0.5,
+        "77": 0.5,
+        "79": 0.5,
+        "86": 0.5,
+        "90": 1.0,
+        "94": 0.5,
+        "97": 1.0,
+        "100": 0.0,
+        "101": 0.5,
+        "102": 0.0
+      },
+      "labels": {
+        "excess_between_disagreement": "exploratory (not in the RQ1 analysis plan)",
+        "flip_rate_mixed_tasks": "exploratory (not in the RQ1 analysis plan)"
+      }
+    },
+    "difference_fix_minus_base": {
+      "task": {
+        "estimate_base": 0.08278598795840174,
+        "estimate_fix": 0.05993431855500823,
+        "difference": -0.02285166940339351,
+        "ci_low": -0.06472701149425288,
+        "ci_high": 0.023262178434592252,
+        "frac_boot_diff_nonpositive": 0.8329
+      },
+      "simulator": {
+        "estimate_base": 0.029282977558839615,
+        "estimate_fix": 0.03448275862068965,
+        "difference": 0.005199781061850033,
+        "ci_low": -0.04105090311986863,
+        "ci_high": 0.056102900930487136,
+        "frac_boot_diff_nonpositive": 0.4144
+      },
+      "task_x_simulator": {
+        "estimate_base": 0.05883962780514506,
+        "estimate_fix": 0.07279693486590037,
+        "difference": 0.013957307060755313,
+        "ci_low": -0.03859469074986319,
+        "ci_high": 0.06704980842911878,
+        "frac_boot_diff_nonpositive": 0.3257
+      },
+      "residual": {
+        "estimate_base": 0.057471264367816105,
+        "estimate_fix": 0.09195402298850576,
+        "difference": 0.034482758620689655,
+        "ci_low": -0.005747126436781623,
+        "ci_high": 0.08045977011494251,
+        "frac_boot_diff_nonpositive": 0.0691
+      },
+      "share_task": {
+        "estimate_base": 0.3624925104853205,
+        "estimate_fix": 0.23125659978880683,
+        "difference": -0.13123591069651366,
+        "ci_low": -0.32877492535794983,
+        "ci_high": 0.07609386164110687,
+        "frac_boot_diff_nonpositive": 0.8934
+      },
+      "share_simulator": {
+        "estimate_base": 0.1282204913121629,
+        "estimate_fix": 0.13305174234424497,
+        "difference": 0.004831251032082068,
+        "ci_low": -0.160554144579669,
+        "ci_high": 0.17632340664649768,
+        "frac_boot_diff_nonpositive": 0.4758
+      },
+      "share_task_x_simulator": {
+        "estimate_base": 0.2576393049730378,
+        "estimate_fix": 0.28088701161562823,
+        "difference": 0.02324770664259046,
+        "ci_low": -0.1965555501256555,
+        "ci_high": 0.2411075868422817,
+        "frac_boot_diff_nonpositive": 0.4377
+      },
+      "share_residual": {
+        "estimate_base": 0.2516476932294788,
+        "estimate_fix": 0.35480464625132,
+        "difference": 0.10315695302184125,
+        "ci_low": -0.06595921569986957,
+        "ci_high": 0.2773355812838886,
+        "frac_boot_diff_nonpositive": 0.1202
+      },
+      "flip_rate": {
+        "estimate_base": 0.1724137931034483,
+        "estimate_fix": 0.27586206896551724,
+        "difference": 0.10344827586206895,
+        "ci_low": -0.017241379310344834,
+        "ci_high": 0.24137931034482757,
+        "frac_boot_diff_nonpositive": 0.0733
+      },
+      "within_cell_disagreement": {
+        "estimate_base": 0.11494252873563217,
+        "estimate_fix": 0.1839080459770115,
+        "difference": 0.06896551724137932,
+        "ci_low": -0.01149425287356326,
+        "ci_high": 0.16091954022988503,
+        "frac_boot_diff_nonpositive": 0.0705
+      },
+      "between_simulator_disagreement": {
+        "estimate_base": 0.29118773946360155,
+        "estimate_fix": 0.39846743295019155,
+        "difference": 0.10727969348659,
+        "ci_low": -0.03448275862068961,
+        "ci_high": 0.24521072796934867,
+        "frac_boot_diff_nonpositive": 0.0701
+      },
+      "excess_between_disagreement": {
+        "estimate_base": 0.1762452107279694,
+        "estimate_fix": 0.21455938697318006,
+        "difference": 0.03831417624521066,
+        "ci_low": -0.09195402298850569,
+        "ci_high": 0.16858237547892724,
+        "frac_boot_diff_nonpositive": 0.2979
+      },
+      "p_bar": {
+        "estimate_base": 0.2988505747126437,
+        "estimate_fix": 0.39080459770114945,
+        "difference": 0.09195402298850575,
+        "ci_low": 0.017241379310344807,
+        "ci_high": 0.1610632183908026,
+        "frac_boot_diff_nonpositive": 0.0093
+      }
+    }
+  },
+  "exploratory_without_merged": {
+    "excluded_per_cell": {
+      "base/gpt-oss-120b": 16,
+      "base/qwen3.8-27b": 0,
+      "fix/gpt-oss-120b": 20,
+      "fix/qwen3.8-27b": 0
+    },
+    "H3a": {
+      "estimate": -0.1547619047619048,
+      "ci_low": -0.29166666666666663,
+      "ci_high": -0.011904761904761908,
+      "n_tasks": 28,
+      "rate_base": 0.29761904761904756,
+      "rate_fix": 0.1379310344827586,
+      "rule": "95% CI entirely below 0",
+      "supported": true
+    },
+    "H3b": {
+      "estimate": -0.05357142857142854,
+      "ci_low": -0.22619047619047622,
+      "ci_high": 0.13095238095238096,
+      "n_tasks": 28,
+      "gap_base": 0.20833333333333334,
+      "gap_fix": 0.26190476190476186,
+      "rule": "lower bound of the 95% CI > 0",
+      "supported": false
+    },
+    "H3c": {
+      "gpt-oss-120b": {
+        "estimate": 0.07738095238095236,
+        "ci_low": -0.03571428571428571,
+        "ci_high": 0.18452380952380953,
+        "n_tasks": 28,
+        "pass1_base": 0.1964285714285714,
+        "pass1_fix": 0.264367816091954
+      },
+      "qwen3.8-27b": {
+        "estimate": 0.10344827586206898,
+        "ci_low": -0.03448275862068966,
+        "ci_high": 0.2413793103448276,
+        "n_tasks": 29,
+        "pass1_base": 0.42528735632183906,
+        "pass1_fix": 0.528735632183908
+      }
+    }
+  },
+  "hand_read": {
+    "per_cell": {
+      "base/gpt-oss-120b": {
+        "flagged": 30,
+        "labelled": 30,
+        "expected_action_yes": 12,
+        "deciding_yes": 5,
+        "deciding_likely": 4
+      },
+      "base/qwen3.8-27b": {
+        "flagged": 0,
+        "labelled": 0,
+        "expected_action_yes": 0,
+        "deciding_yes": 0,
+        "deciding_likely": 0
+      },
+      "fix/gpt-oss-120b": {
+        "flagged": 18,
+        "labelled": 18,
+        "expected_action_yes": 10,
+        "deciding_yes": 5,
+        "deciding_likely": 3
+      },
+      "fix/qwen3.8-27b": {
+        "flagged": 0,
+        "labelled": 0,
+        "expected_action_yes": 0,
+        "deciding_yes": 0,
+        "deciding_likely": 0
+      }
+    },
+    "unlabelled": [],
+    "key_matches_current_flags": true,
+    "labels": "expected_action: the agreed action is in the task's expected actions; deciding: the early stop was the only (yes) or likely (likely) deciding failure"
+  },
+  "provisional_reasons": [],
+  "label": "CONFIRMATORY"
+}

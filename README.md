@@ -3,7 +3,8 @@
 **Whose noise is it?** This project splits the run-to-run variance of tau-bench verdicts into three parts: the user simulator, the agent, and the task. It does this for a small open agent (Qwen3-4B on a local llama.cpp server), talking to English users and to Hindi/Hinglish users who type in romanized, code-mixed text.
 
 > Status: **RQ1 is complete** ([report](results/rq1_analysis/report.md)). **RQ3** (the tau2-bench
-> PR #702 test) is collecting data, and **RQ2** (Hindi/Hinglish) follows it. The pre-registration is
+> PR #702 test) is complete ([report](results/rq3_analysis/report.md)), and **RQ2** (Hindi/Hinglish)
+> is next. The pre-registration is
 > frozen (tags `prereg-v1` to `prereg-v3`), and the RQ2 and RQ3 analysis scripts were frozen before
 > their data (tags `rq2-analysis-v1`, `rq3-analysis-v1`). See [Project status](#project-status).
 
@@ -207,8 +208,8 @@ analysis reports; nothing is reported for a study before its data are complete.
 | Study | Design | Status | Main results |
 |---|---|---|---|
 | RQ1 | 29 judge-free retail tasks x 3 trials x 2 user simulators (gpt-oss-120b, qwen3.8-27b), English, tau2 `main` | **Final** (2026-10-25), [report](results/rq1_analysis/report.md) | pass^1 0.310 [0.172, 0.448] with gpt-oss-120b vs 0.563 [0.391, 0.736] with qwen3.8-27b. Re-run component 0.0690 [0.0345, 0.1092] (H1a) and task x simulator component 0.0868 [0.0361, 0.1289] (H1b): both supported. Agree-and-stop before the write: 11/87 vs 0/87 |
-| RQ3 | tau2 2.0 with and without PR #702 x the same 2 simulators x 29 tasks x 3 trials (348 simulations) | Collecting, one 2-task chunk per day; outcomes are not looked at before the end | - |
-| RQ2 | First 12 of the tasks x 2 trials x {English plain, Hindi romanized, Hinglish code-mixed}, gpt-oss-120b, `tau-multilingual` branch | Queued after RQ3; pilots done | - |
+| RQ3 | tau2 2.0 with and without PR #702 x the same 2 simulators x 29 tasks x 3 trials (348 simulations) | **Final** (2026-12-07), [report](results/rq3_analysis/report.md) | gpt-oss-120b strict premature stops 28/87 (base) vs 17/87 (fix), D = -0.126 [-0.253, 0.000]: H3a not supported (the CI reaches 0). Simulator gap in pass^1 0.253 vs 0.276, DiD -0.023 [-0.195, 0.161]: H3b not supported (weakly powered). pass^1 fix - base +0.080 [0.000, 0.172] (gpt-oss-120b), +0.103 [-0.034, 0.241] (qwen3.8-27b) |
+| RQ2 | First 12 of the tasks x 2 trials x {English plain, Hindi romanized, Hinglish code-mixed}, gpt-oss-120b, `tau-multilingual` branch | Next; pilots done | - |
 
 Pilots and smoke tests (never pooled with study data) are described in PREREGISTRATION section 9 and
 amendment A1, and in [docs/RESULTS_LOG.md](docs/RESULTS_LOG.md).
