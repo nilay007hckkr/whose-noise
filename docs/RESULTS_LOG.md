@@ -876,6 +876,35 @@ step?###STOP###". Days 1-13 (78 simulations per cell): merged_turns base 15/78, 
 gpt-oss-120b, 0/78 with qwen3.8-27b in both versions; first_turn_stop base 4/78, fix 1/78 with
 gpt-oss-120b, 0 with qwen3.8.
 
+## 2026-12-04 and 2026-12-06: RQ3 day 14 (chunk 14/15, tasks 100 and 101); Groq's daily limit, 4 re-runs
+
+Fix first (even `k`), 2026-12-04 22:04-22:55 IST, started by hand after the 24 h gate had passed, with
+both Groq quotas full. Fix (12 simulations) and base with gpt-oss-120b (6) finished with 0 infra
+errors. These two tasks are long for qwen3.8-27b: its daily token limit was reached at 22:41, after
+only 8 qwen3.8-27b simulations ("Limit 200000, Used 198744, Requested 2736"). Trials 2 and 3 of both
+tasks in base × qwen3.8-27b were saved as `infrastructure_error`. Infra errors before re-runs (section
+8): base × qwen3.8-27b 4/6; every other cell 0/6. study_day.sh was not changed.
+
+Re-run (extra attempt 1 of 3), 2026-12-06 10:59-11:14 IST, started by hand after the gate had passed:
+"Resuming run from 80 runs. 4 runs remaining."; all 4 completed, 0 infra errors, no rate-limit errors.
+Those four simulations ran two days after the rest of chunk 14 (section 14's same-day blocking, as on
+days 4, 7 and 10). All 24 ended `user_stop`; no run printed a "run config has changed" warning. All
+cells ran on NVIDIA driver 620.73.
+
+| Cell | merged_turns | first_turn_stop |
+|---|---|---|
+| base, gpt-oss-120b | 0/6 | 0/6 |
+| fix, gpt-oss-120b | 4/6 | 2/6 |
+| base, qwen3.8-27b | 0/6 | 0/6 |
+| fix, qwen3.8-27b | 0/6 | 0/6 |
+
+All 4 flagged messages were read blind to version (gpt-oss-120b, two per task), and all are real
+merges of several customer turns in the opening message, e.g. task 101 "...set to night mode, but
+still with the HEPA filter. That's it.Sure, my name's Noah Ito. Zip's 98187..." and task 100 "...I
+want to pay with my credit card.Okay, I'm also not sure I have the right email on file...". Days 1-14
+(84 simulations per cell): merged_turns base 15/84, fix 19/84 with gpt-oss-120b, 0/84 with
+qwen3.8-27b in both versions; first_turn_stop base 4/84, fix 3/84 with gpt-oss-120b, 0 with qwen3.8.
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
