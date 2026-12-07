@@ -834,7 +834,8 @@ gate was skipped by backdating `rq3_state/last_attempt` (estimated remaining qwe
 ~190K). "Resuming run from 66 runs. 6 runs remaining."; all 6 completed, 0 infra errors. That cell
 ran about 21 h after the rest of chunk 12 but on the same calendar day, so section 14's same-day
 blocking holds. It ran on NVIDIA driver 620.73 after the reboot, while the other three cells of chunk
-12 and all earlier chunks ran on 620.70; from chunk 13 on, every cell runs on 620.73. All 24 ended
+12 ran on 620.70; from chunk 13 on, every cell runs on 620.73. (Corrected 2026-12-07: this entry first
+said that all earlier chunks ran on 620.70. Chunks 2-4 ran on 615.78.08; see the 2026-12-07 entry.) All 24 ended
 `user_stop`; no run printed a "run config has changed" warning, and no rate-limit errors occurred.
 
 | Cell | merged_turns | first_turn_stop |
@@ -1016,6 +1017,33 @@ bound is again 0.000, with 3.4% of resamples at or above 0.
 NVIDIA 620.70 -> 620.73 from chunk 12; two blinding slips (day 4, day 10); and the blind reading was done
 by an LLM, as the 2026-11-07 deviation row states. Every infra error was replaced on extra attempt 1;
 no task was dropped.
+
+## 2026-12-07: RQ3 record completed: driver history, GPU power state, deviation rows
+
+Three rows were added to PREREGISTRATION section 12 (dated 2026-12-07), all recorded after the
+analysis had run and changing none of its numbers:
+
+1. **Blocking and schedule as run:** the gate skips, the five dates with more than one chunk, and the
+   six chunks where base and fix did not run on the same day (4, 6, 7, 10, 14, 15), with the
+   simulations concerned.
+2. **NVIDIA driver and GPU power state.** Correction of the day-12, day-15 and analysis entries, which
+   named only the 620.70 -> 620.73 change: `/var/log/pacman.log` shows the driver had already gone from
+   615.78.08 to 620.70.06 on 2026-11-10. Chunks 2-4 ran on 615.78.08; chunk 4's 3 re-run simulations,
+   chunks 5-11 and three cells of chunk 12 on 620.70.06; the last cell of chunk 12 and chunks 13-15 on
+   620.73.04. New finding from `llama_server.log`: in 9 of the 21 agent-server sessions the agent
+   generated about 4.5 tokens/s instead of about 42 (prompt evaluation about 360 instead of 1,600
+   tokens/s). These are chunk 6 and its re-run, chunks 9 and 11, the first run of chunk 12, chunk 15 and
+   its re-run, and the re-runs of chunks 10 and 14. GPU utilisation was 99-100% at 50-57 °C when it was
+   checked live in four of them (chunks 9 and 11, chunk 15 and its re-run), and VRAM use was 4.9 GB
+   (chunk 9), so the model was on the GPU. In the four sessions whose boot
+   history survives, the slow ones followed a resume from suspend and the fast ones a fresh boot, so
+   the GPU probably stays power-limited after a resume. No request timed out. This changes run time
+   only (chunk 9 took 2 h 12 min; chunk 13 took 31 min), which is not an outcome (section 3).
+3. **How the flagged stops were read:** the fresh `claude-opus-5-5` reader, the gold actions and policy
+   it was given for its recheck, and the main session's three exposures.
+
+Practical note for RQ2: reboot shortly before a study day and do not let the laptop sleep in between,
+so the agent runs at full speed and the day is short.
 
 ## Engineering notes that affect results
 
