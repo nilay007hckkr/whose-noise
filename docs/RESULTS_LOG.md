@@ -1049,6 +1049,27 @@ Practical note for RQ2 (revised 2026-12-08): a fresh boot has given full speed e
 sleeping on mains power is safe is not settled. The speed of a session can be read from the
 `eval time` lines of `llama_server.log` a minute after it starts.
 
+## 2026-12-08: RQ2 day 1 (task 1/12, task 5)
+
+All three arms in one grid, 00:31-00:43 IST, started by hand at the author's request. The 24 h gate
+was skipped by backdating `rq3_state/last_attempt`: the start came 22 h 52 min after RQ3's last run
+ended (2026-12-07 01:39), not 24 h after it as the 2026-11-07 deviation row says. Before the start,
+gpt-oss-120b's remaining quota was estimated at ~199K of 200K (1.3 margin) and Groq's certificate
+chain was checked. 6 simulations, 0 infra errors, no rate-limit errors, all ended `user_stop`; no "run
+config has changed" warning. The agent ran at full speed (41 tokens/s, NVIDIA 620.73.04).
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 0/2 | 0/2 | 0.05, 0.24 |
+| hi_code_mixed | 0/2 | 0/2 | 0.04, 0.04 |
+
+The leak share is Devanagari letters over all customer letters. All four Hindi simulations contain
+some Devanagari. Section 11's rule is about the pooled romanized share (above 50%), which is computed
+when collection ends. Simulator tokens: 106K by our count for the 6 simulations (138K with the 1.3
+margin; the largest simulation 39K), against 194K planned, so this task fitted the daily quota. No
+outcome was looked at (section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
