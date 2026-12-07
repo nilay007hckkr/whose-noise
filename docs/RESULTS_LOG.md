@@ -1036,14 +1036,18 @@ analysis had run and changing none of its numbers:
    its re-run, and the re-runs of chunks 10 and 14. GPU utilisation was 99-100% at 50-57 °C when it was
    checked live in four of them (chunks 9 and 11, chunk 15 and its re-run), and VRAM use was 4.9 GB
    (chunk 9), so the model was on the GPU. In the four sessions whose boot
-   history survives, the slow ones followed a resume from suspend and the fast ones a fresh boot, so
-   the GPU probably stays power-limited after a resume. No request timed out. This changes run time
+   history survives, the slow ones followed a resume from suspend and the fast ones a fresh boot.
+   (Corrected 2026-12-08: the conclusion drawn here, that the GPU stays power-limited after any
+   resume, is wrong as stated. RQ2 day 1 ran at about 43 tokens/s after one resume on mains power. In
+   the two slow sessions with surviving logs the laptop had woken from sleep on battery since boot.
+   The cause is not established.) No request timed out. This changes run time
    only (chunk 9 took 2 h 12 min; chunk 13 took 31 min), which is not an outcome (section 3).
 3. **How the flagged stops were read:** the fresh `claude-opus-5-5` reader, the gold actions and policy
    it was given for its recheck, and the main session's three exposures.
 
-Practical note for RQ2: reboot shortly before a study day and do not let the laptop sleep in between,
-so the agent runs at full speed and the day is short.
+Practical note for RQ2 (revised 2026-12-08): a fresh boot has given full speed every time; whether
+sleeping on mains power is safe is not settled. The speed of a session can be read from the
+`eval time` lines of `llama_server.log` a minute after it starts.
 
 ## Engineering notes that affect results
 
