@@ -1070,6 +1070,32 @@ when collection ends. Simulator tokens: 106K by our count for the 6 simulations 
 margin; the largest simulation 39K), against 194K planned, so this task fitted the daily quota. No
 outcome was looked at (section 10).
 
+## 2026-12-09: RQ2 day 2 (task 2/12, task 9)
+
+All three arms in one grid, 09:43-09:54 IST, started by hand at the author's request, 33 h after day 1
+ended (no gate skip). Before the start, gpt-oss-120b's remaining quota was estimated at ~200K and
+Groq's certificate chain was checked on the campus Wi-Fi. A guard stopped the run on the first
+certificate error; it did not fire. 6 simulations, 0 infra errors, no rate-limit or certificate
+errors, all ended `user_stop`; all three runs resumed ("Resuming run from 2 runs. 2 runs remaining.")
+without a "run config has changed" warning. The agent ran at full speed (41 tokens/s, fresh boot).
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 1/2 | 0/2 | 0.10, 0.01 |
+| hi_code_mixed | 0/2 | 0/2 | 0.03, 0.06 |
+
+The flagged `hi_romanized` message was read (no outcome shown) and is a real merge of several customer
+turns: "...aap please meri order ki details check kar dijiye.Theek hai, aapko koi aur detail chahiye
+ho toh batayein.Haan, dono items ke exchange ke liye aapko confirmation chahiye hoga, theek
+hai.Actually, maine socha tha dono exchange karunga...". The same message switches to Devanagari
+partway. This is the first merged turn in a Hindi arm; the pilots' Hindi simulations had none.
+Days 1-2 (4 simulations per arm): merged_turns en_plain 0/4, hi_romanized 1/4, hi_code_mixed 0/4;
+first_turn_stop 0/4 in every arm. Simulator tokens: 101K by our count (132K with the 1.3 margin; the
+largest simulation 27K). A forecast scaled from RQ1's English token use had put this task at about
+52K; with two days at 138K and 132K, plan every RQ2 day at about 140K. No outcome was looked at
+(section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
