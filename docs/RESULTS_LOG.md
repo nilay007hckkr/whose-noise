@@ -1096,6 +1096,89 @@ largest simulation 27K). A forecast scaled from RQ1's English token use had put 
 52K; with two days at 138K and 132K, plan every RQ2 day at about 140K. No outcome was looked at
 (section 10).
 
+## 2026-12-11: tau2 replaces a simulation after any error; conversations dropped in RQ1, RQ3 and RQ2
+
+Found on 2026-12-10 during RQ2 day 3. tau2's `run_with_retry` (`src/tau2/runner/progress.py`) retries a
+simulation up to 3 times on any exception and saves only the attempt that completes. An attempt that
+fails on the agent's side therefore leaves no record: no `infrastructure_error`, nothing in
+`results.json`. Only a "Retry n/3 for task" line in the run log shows it. Sections 3 and 8 did not
+anticipate this. All logs were searched for such lines with an agent-side cause:
+
+| Study | Cell | Task, trial | Cause | Saved replacement |
+|---|---|---|---|---|
+| RQ1 | qwen3.8-27b | 100, all 3 trials (2026-10-24, 10-25) | agent request over the 16,384-token context (16,453; 16,453; 16,614 tokens) | passed, 3 of 3 |
+| RQ1 | gpt-oss-120b | 102, trial 3 (2026-10-25) | same (16,567 tokens) | failed |
+| RQ3 | fix × qwen3.8-27b | 55, trial 2 (2026-11-18) | same (16,436 tokens) | failed |
+| RQ3 | base × qwen3.8-27b | 74, trial 3 (2026-11-26) | same (16,452 tokens) | failed |
+| RQ2 | hi_romanized | 12, trial 1 (2026-12-10) | agent's first reply never ended; request cancelled after 600 s, 7 times | saved; outcome not looked at |
+| RQ2 | hi_romanized | 12, trial 2 (2026-12-11) | agent's first reply never ended and was cut at the context limit (11,330 tokens); the next call, to Groq, then failed on DNS | saved; outcome not looked at |
+
+Retries after rate limits, certificate errors and connection resets are not listed; they are the
+infra errors already reported day by day.
+
+**Why it matters.** A conversation that outgrows the agent's context, or in which the agent cannot
+stop writing, is one the agent was losing. Replacing it with a fresh conversation favours the agent.
+The effect can differ between simulators (qwen3.8-27b's conversations are longer) and may differ
+between language arms.
+
+**Worst-case bound** (exploratory; each replaced conversation counted as a failure in place of its
+replacement):
+
+- RQ3: no number changes. Both replacements failed too, so every estimate in
+  `results/rq3_analysis/report.md` stands.
+- RQ1: only qwen3.8-27b's task 100 changes. pass^1 0.563 -> 0.529, pass^3 0.517 -> 0.483, and the
+  paired contrast gpt-oss-120b minus qwen3.8-27b -0.253 [-0.425, -0.092] -> -0.218 [-0.379, -0.069]
+  (own task-cluster bootstrap, B = 10,000, seed 12345; it reproduces the report's interval for the
+  analysed data). The simulator gap remains, a little smaller.
+- RQ2: computed when collection ends.
+
+**GPU speed and the endless reply.** The 2026-12-07 entry and deviation row said the slow GPU state
+changes run time only. That is not established. On 2026-12-10 the agent had dropped to 3.3 tokens/s,
+each attempt at the endless reply hit the 600 s request timeout, and after 7 attempts (20:06-21:16)
+tau2 replaced the conversation. On 2026-12-11 the same reply came at full speed, on the first agent
+turn of trial 2: it was cut at the context limit after 11,330 tokens (5 min 19 s) and tau2 went on to
+the customer's turn. A DNS failure on the campus Wi-Fi then ended that attempt, so it is still not
+known how such a conversation ends when nothing interrupts it; the agent's next request would be over
+its context. GPU speed therefore changes how the reply is cut off (timeout or context limit) and how
+long that takes; whether it changes what is saved is open. No agent request timed out in RQ1 or RQ3
+(no such line in any of their 34 logs). The endless first reply has now occurred in 2 of the 4
+`hi_romanized` task-12 conversations that were started.
+
+**From now on** the daily check counts "Retry n/3" lines with an agent-side cause, and each RQ2 day
+starts only after a GPU speed probe shows full speed.
+
+## 2026-12-10 and 2026-12-11: RQ2 day 3 (task 3/12, task 12); stopped once, arms split over two days
+
+Started by hand on 2026-12-10 at 20:04 IST, 34 h after day 2 (no gate skip), on the campus Wi-Fi with a
+full quota. `en_plain` finished by 20:06 (2 simulations). At 20:09:29 the charger was unplugged for 14
+seconds; the agent's speed dropped from 42 to 3.3 tokens/s and stayed there. This is the clearest
+evidence so far for the slow GPU state: it began when the laptop went onto battery while the GPU was
+working. The first `hi_romanized` conversation hit the agent's endless reply (2026-12-11 entry above)
+and was replaced by tau2 at 21:16; the replacement was saved. The author chose to stop the run, and it
+was stopped at 21:28:44 during `hi_romanized` trial 2, which was not saved.
+
+The rest ran on 2026-12-11, 20:26-20:39 IST, started by hand once the quota was full again (no gate
+skip; a 10-second probe on a separate port showed the GPU at full speed first). `hi_romanized` trial
+2 lost its first conversation as described above (endless reply, then a DNS failure at 20:35) and its
+second one was saved; both `hi_code_mixed` simulations followed. In total 6 simulations saved, 0 infra
+errors, no rate-limit or certificate errors, all ended `user_stop`; no "run config has changed"
+warning. The agent ran at 42 tokens/s on 2026-12-11.
+
+**Arms split over two days (section 10).** `en_plain` and `hi_romanized` trial 1 ran on 2026-12-10;
+`hi_romanized` trial 2 and both `hi_code_mixed` simulations ran on 2026-12-11.
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 0/2 | 0/2 | 0.01, 0.00 |
+| hi_code_mixed | 0/2 | 0/2 | 0.01, 0.02 |
+
+Days 1-3 (6 simulations per arm): merged_turns en_plain 0/6, hi_romanized 1/6, hi_code_mixed 0/6;
+first_turn_stop 0/6 in every arm. Conversations replaced by tau2 after an agent-side event so far in
+RQ2: 2, both `hi_romanized` task 12. Simulator tokens of the 6 saved simulations: 60K by our count (78K
+with the 1.3 margin); the replaced and unsaved conversations used more, which is not in the files. No
+outcome was looked at (section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
