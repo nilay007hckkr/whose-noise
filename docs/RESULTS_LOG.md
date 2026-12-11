@@ -1141,7 +1141,7 @@ the customer's turn. A DNS failure on the campus Wi-Fi then ended that attempt, 
 known how such a conversation ends when nothing interrupts it; the agent's next request would be over
 its context. GPU speed therefore changes how the reply is cut off (timeout or context limit) and how
 long that takes; whether it changes what is saved is open. No agent request timed out in RQ1 or RQ3
-(no such line in any of their 34 logs). The endless first reply has now occurred in 2 of the 4
+(no such line in any of their 34 logs). The endless first reply has now occurred in 2 of the 5
 `hi_romanized` task-12 conversations that were started.
 
 **From now on** the daily check counts "Retry n/3" lines with an agent-side cause, and each RQ2 day
