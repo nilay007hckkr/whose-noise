@@ -1179,6 +1179,45 @@ RQ2: 2, both `hi_romanized` task 12. Simulator tokens of the 6 saved simulations
 with the 1.3 margin); the replaced and unsaved conversations used more, which is not in the files. No
 outcome was looked at (section 10).
 
+## 2026-12-12: RQ2 day 4 (task 4/12, task 17); power cuts, slow GPU, one conversation replaced
+
+Started by hand at 12:20:07 IST, the 24 h gate skipped at the author's request (it would have opened at
+20:40). Before the start: fresh boot at 12:16, GPU probe 55.2 tokens/s, charger in, Groq certificate
+chain valid on the Gehu Central Block Wi-Fi, quota about 184K. Ended 14:04:52 with all 6 simulations
+saved, 0 infra errors, no rate-limit, certificate or DNS errors, all ended `user_stop`, no "run config
+has changed" warning.
+
+`en_plain` (12:20-12:21) and `hi_romanized` (12:21-12:23) ran at 42-44 tokens/s. `hi_code_mixed` trial 1
+started at 12:23:35, and the agent's first reply, 2 s in, never ended. At 12:26:45 the laptop lost mains
+power for 14 s; the agent dropped from about 44 to 3.65 tokens/s within 3-6 s and stayed there for the
+rest of the run. This is the same trigger as on 2026-12-10. The Wi-Fi access point disappeared 6 s
+later and there were five more power losses (12-48 s) by 13:19, so these were probably building power
+cuts, not the charger. That is not confirmed. The endless reply reached 8,723 tokens by the 600 s
+request timeout (12:33); six more attempts at the same request, now at about 4 tokens/s, also timed
+out, and at 13:33:42 tau2 replaced the conversation ("Retry 1/3"). The replacement (381 s) was saved.
+Trial 2 (13:40-14:04, 1,487 s at 3.6 tokens/s) had one agent request time out at 13:50:42 after 2,161
+tokens. LiteLLM sent the same prompt again and got a 241-token reply, and the conversation went on. So
+the saved trial 2 contains a regenerated agent turn. Its conversation was not replaced.
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 0/2 | 0/2 | 0.16, 0.02 |
+| hi_code_mixed | 0/2 | 0/2 | 0.08, 0.08 |
+
+Days 1-4 (8 simulations per arm): merged_turns en_plain 0/8, hi_romanized 1/8, hi_code_mixed 0/8;
+first_turn_stop 0/8 in every arm. Conversations replaced by tau2 after an agent-side event so far in
+RQ2: 3, all after an endless first reply (`hi_romanized` task 12 twice, `hi_code_mixed` task 17 trial 1
+once). Simulator tokens of the 6 saved simulations: 82K by our count (106K with the 1.3 margin).
+
+**Blinding slip.** While finding the cause of the retry, Claude printed a range of the day log that
+included tau2's summary box for one simulation, the saved replacement of `hi_code_mixed` task 17 trial
+1. The box shows that simulation's database and action checks, so this one RQ2 outcome is known to
+Claude. It is not recorded here and was not passed on to the author. `analyze_rq2.py` was frozen
+before any RQ2 data (9a9e140), and the worst-case bound for replaced conversations is fixed by the
+2026-12-11 entry, so no analysis choice depends on it. From now on, reads of a day log also drop the
+summary-box lines (lines starting with a box-drawing character).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
