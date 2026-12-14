@@ -1218,6 +1218,39 @@ before any RQ2 data (9a9e140), and the worst-case bound for replaced conversatio
 2026-12-11 entry, so no analysis choice depends on it. From now on, reads of a day log also drop the
 summary-box lines (lines starting with a box-drawing character).
 
+## 2026-12-14: RQ2 day 5 (task 5/12, task 18); one conversation replaced after a context overflow
+
+Started by hand at 22:12:30 IST, 56 h after day 4 (gate open, full quota), on a phone hotspot (Groq
+certificate chain valid, 0% packet loss). Same boot as day 4, yet the GPU probe showed 55.4 tokens/s:
+the slow state of 2026-12-12 had cleared without a reboot. The agent ran at 31-44 tokens/s (median 42)
+for the whole day, with no change of mains power. Ended 22:22:19 with all 6 simulations saved, 0 infra
+errors, no rate-limit, certificate, DNS or timeout errors, all ended `user_stop`, no "run config has
+changed" warning.
+
+`hi_code_mixed` trial 1 was replaced by tau2 at 22:19:54. The conversation grew turn by turn (agent
+context 12.7K, 14.1K, 15.7K tokens; longest single reply of the day 983 tokens) until the next agent
+request, 16,754 tokens, was over the 16,384-token context. LiteLLM sent it 4 times, then tau2 started
+the simulation again ("Retry 1/3"); the replacement was saved. This is the overflow seen in RQ1 and
+RQ3 (2026-12-11 entry), not an endless reply.
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 1/2 | 0/2 | 0.00, 0.03 |
+| hi_code_mixed | 0/2 | 0/2 | 0.06, 0.00 |
+
+The flagged `hi_romanized` message (trial 1) was read (no outcome shown): "Main same leather office
+chair ka exchange chahti hoon, payment method credit card se karungi.Agar same product available nahi
+hai, toh please mujhe gray leather office chair with fixed armrest de dijiye.###STOP###". The cue is
+the missing space at "karungi.Agar"; the text reads as one turn (a request and a fallback), unlike the
+day-2 message, which held several turns. The message ends with `###STOP###`.
+
+Days 1-5 (10 simulations per arm): merged_turns en_plain 0/10, hi_romanized 2/10, hi_code_mixed 0/10;
+first_turn_stop 0/10 in every arm. Conversations replaced by tau2 after an agent-side event so far in
+RQ2: 4 (3 endless first replies, 1 context overflow; `hi_romanized` 2, `hi_code_mixed` 2). Simulator
+tokens of the 6 saved simulations: 78K by our count (102K with the 1.3 margin). No outcome was looked
+at (section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
