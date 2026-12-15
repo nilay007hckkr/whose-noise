@@ -1251,6 +1251,38 @@ RQ2: 4 (3 endless first replies, 1 context overflow; `hi_romanized` 2, `hi_code_
 tokens of the 6 saved simulations: 78K by our count (102K with the 1.3 margin). No outcome was looked
 at (section 10).
 
+## 2026-12-16: RQ2 day 6 (task 6/12, task 26); an endless reply at full speed, conversation replaced
+
+At 23:38 on 2026-12-15 the GPU probe showed the slow state (6.2 tokens/s). Mains power had dropped
+several times that evening (19:24-19:34 while the laptop slept, and for 12 s each at 20:44 and 20:46
+while it was awake), and the laptop then slept from 22:46 to 23:36. Which of these caused it is not
+known. The day was not started; the author rebooted at 23:54, the probe then showed 55.2 tokens/s, and
+the run was started by hand at 00:00:07 on 2026-12-16 so that all three arms fall on one date (gate
+open, 26 h after day 5; full quota; Groq certificate chain valid, 0% packet loss). Ended 00:14:10 with
+all 6 simulations saved, 0 infra errors, no rate-limit, certificate, DNS or timeout errors, all ended
+`user_stop`, no "run config has changed" warning. Agent speed 31-44 tokens/s (median 42), no change of
+mains power.
+
+`hi_romanized` trial 2 was replaced by tau2 at 00:10:06. At 00:05:03, with 5.7K tokens of conversation
+before it, the agent began a reply that did not end; at full speed (35.5 tokens/s) it ran for 301 s and
+was cut at the context limit after 10,688 tokens. The customer's turn followed, and the agent's next
+request (16,455 tokens) was over the 16,384-token context. LiteLLM sent it 4 times, then tau2 started
+the simulation again ("Retry 1/3"). The replacement was saved. This answers the question left open on
+2026-12-11 for this one case: at full speed an endless reply is cut at the context limit and the
+conversation is then replaced all the same, so GPU speed changed how long it took, not what was saved.
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 0/2 | 0/2 | 0.02, 0.06 |
+| hi_code_mixed | 0/2 | 0/2 | 0.01, 0.06 |
+
+Days 1-6 (12 simulations per arm): merged_turns en_plain 0/12, hi_romanized 2/12, hi_code_mixed 0/12;
+first_turn_stop 0/12 in every arm. Conversations replaced by tau2 after an agent-side event so far in
+RQ2: 5, all in the Hindi arms (`hi_romanized` 3, `hi_code_mixed` 2, `en_plain` 0); 4 after an endless
+reply, 1 after gradual growth past the context. Simulator tokens of the 6 saved simulations: 76K by our
+count (99K with the 1.3 margin). No outcome was looked at (section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
