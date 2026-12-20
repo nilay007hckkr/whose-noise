@@ -1311,6 +1311,42 @@ RQ2: 6, all in the Hindi arms (`hi_romanized` 3, `hi_code_mixed` 3, `en_plain` 0
 reply, 1 after gradual growth past the context. Simulator tokens of the 6 saved simulations: 89K by our
 count (116K with the 1.3 margin). No outcome was looked at (section 10).
 
+## 2026-12-20: RQ2 day 8 (task 8/12, task 32); conversation replaced, slow GPU after a power loss
+
+Started by hand at 12:21:38 IST, gate open (43 h after day 7), full quota, fresh boot at 12:09, probe
+55.2 tokens/s, on Wi-Fi with a valid Groq certificate chain (10 of 10 HTTPS requests answered). Ended
+12:48:35 with all 6 simulations saved, 0 infra errors, no rate-limit, certificate, DNS, timeout or
+connection errors, all ended `user_stop`, no "run config has changed" warning.
+
+`hi_romanized` trial 2 was replaced by tau2 at 12:31:40, as on days 6 and 7: with 8.5K tokens of
+conversation before it, the agent wrote a reply that did not end (7,846 tokens in 230 s at 34 tokens/s),
+cut at the context limit; the next agent request (16,437 tokens) was over the context, LiteLLM sent it
+4 times, and tau2 started the simulation again. The replacement was saved.
+
+Mains power was lost from 12:38:56 to 12:43:40, during `hi_code_mixed` trial 2. The agent dropped from
+about 37 to 4 tokens/s and stayed there after the power came back; its last 4 replies ran at 3.6-4.2
+tokens/s. No request reached the 600 s timeout, so this changed run time only. This is the third time
+the slow state began when mains power was lost while the GPU was working (2026-12-10, 12-12, 12-20).
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 0/2 | 0/2 | 0.00, 0.02 |
+| hi_code_mixed | 1/2 | 0/2 | 0.06, 0.05 |
+
+The flagged `hi_code_mixed` message (trial 2) was read (no outcome shown): "Mera order ID #W9319364 hai.
+कृपया इस tablet ka refund ya reorder karne mein madad karein.Mera order ID #W9319364 hai, aur yeh order
+15 December 2026 ko place hua tha. कृपया is information se dobara check kar dijiye." The order-ID
+sentence comes twice, the second time with a follow-up request, so it reads as two customer turns in
+one message. It is the first merged turn in `hi_code_mixed`.
+
+Days 1-8 (16 simulations per arm): merged_turns en_plain 0/16, hi_romanized 2/16, hi_code_mixed 1/16;
+first_turn_stop 0/16 in every arm. Conversations replaced by tau2 after an agent-side event so far in
+RQ2: 7, all in the Hindi arms (`hi_romanized` 4, `hi_code_mixed` 3, `en_plain` 0); 6 after an endless
+reply, 1 after gradual growth past the context. Simulator tokens of the 6 saved simulations: 143K by our
+count (185K with the 1.3 margin), the heaviest RQ2 day so far and above the 140K planned per day; Groq
+reported no rate limit. No outcome was looked at (section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
