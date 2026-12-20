@@ -1283,6 +1283,34 @@ RQ2: 5, all in the Hindi arms (`hi_romanized` 3, `hi_code_mixed` 2, `en_plain` 0
 reply, 1 after gradual growth past the context. Simulator tokens of the 6 saved simulations: 76K by our
 count (99K with the 1.3 margin). No outcome was looked at (section 10).
 
+## 2026-12-18: RQ2 day 7 (task 7/12, task 27); again an endless reply, conversation replaced
+
+On 2026-12-16 at 22:58 the probe had shown the slow state again (6.2 tokens/s), after the laptop slept on
+battery and woke at 22:52 still on battery; the day was not started then. On 2026-12-18 (boot 16:07) the
+probe showed 55.3 tokens/s, and the run was started by hand at 17:32:16, gate open (65 h after day 6),
+full quota, on a wired USB network link (10 of 10 HTTPS requests to Groq answered, certificate chain
+valid). Ended 17:47:36 with all 6 simulations saved, 0 infra errors, no rate-limit, certificate, DNS,
+timeout or connection errors, all ended `user_stop`, no "run config has changed" warning. Agent speed
+33-44 tokens/s (median 42), no change of mains power during the run. Written up on 2026-12-20.
+
+`hi_code_mixed` trial 2 was replaced by tau2 at 17:45:45, in the same way as on day 6: with 5.3K tokens
+of conversation before it, the agent wrote a reply that did not end (11,043 tokens in 311 s at 35.5
+tokens/s), cut at the context limit; the agent's next request (16,486 tokens) was over the 16,384-token
+context, LiteLLM sent it 4 times, and tau2 started the simulation again ("Retry 1/3"). The replacement
+was saved.
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 0/2 | 0/2 | 0.00, 0.00 |
+| hi_code_mixed | 0/2 | 0/2 | 0.09, 0.07 |
+
+Days 1-7 (14 simulations per arm): merged_turns en_plain 0/14, hi_romanized 2/14, hi_code_mixed 0/14;
+first_turn_stop 0/14 in every arm. Conversations replaced by tau2 after an agent-side event so far in
+RQ2: 6, all in the Hindi arms (`hi_romanized` 3, `hi_code_mixed` 3, `en_plain` 0); 5 after an endless
+reply, 1 after gradual growth past the context. Simulator tokens of the 6 saved simulations: 89K by our
+count (116K with the 1.3 margin). No outcome was looked at (section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
