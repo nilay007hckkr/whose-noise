@@ -1347,6 +1347,27 @@ reply, 1 after gradual growth past the context. Simulator tokens of the 6 saved 
 count (185K with the 1.3 margin), the heaviest RQ2 day so far and above the 140K planned per day; Groq
 reported no rate limit. No outcome was looked at (section 10).
 
+## 2026-12-21: RQ2 day 9 (task 9/12, task 33); no retries
+
+Started by hand at 13:54:13 IST, gate open (25 h after day 8), full quota, on the wired USB link (Groq
+certificate chain valid, 10 of 10 HTTPS requests answered). Boot at 11:31; mains power was lost from
+13:16 to 13:31 while the laptop slept, and it woke on mains power; the probe then showed 55.1 tokens/s,
+so a power loss during sleep did not bring on the slow state this time. Ended 14:04:58 with all 6
+simulations saved, 0 infra errors, no rate-limit, certificate, DNS, timeout or connection errors, all
+ended `user_stop`, no "run config has changed" warning, and no "Retry" line. Agent speed 36-44
+tokens/s (median 41), longest reply 1,213 tokens, no change of mains power during the run.
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 0/2 | 0/2 | 0.01, 0.00 |
+| hi_code_mixed | 0/2 | 0/2 | 0.00, 0.00 |
+
+Days 1-9 (18 simulations per arm): merged_turns en_plain 0/18, hi_romanized 2/18, hi_code_mixed 1/18;
+first_turn_stop 0/18 in every arm. Conversations replaced by tau2 so far in RQ2: 7 (unchanged).
+Simulator tokens of the 6 saved simulations: 109K by our count (142K with the 1.3 margin). No outcome
+was looked at (section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
