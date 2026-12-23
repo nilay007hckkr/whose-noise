@@ -1,12 +1,21 @@
 # whose-noise
 
-**Whose noise is it?** This project splits the run-to-run variance of tau-bench verdicts into three parts: the user simulator, the agent, and the task. It does this for a small open agent (Qwen3-4B on a local llama.cpp server), talking to English users and to Hindi/Hinglish users who type in romanized, code-mixed text.
+**Whose noise is it?** This project splits the run-to-run variance of tau-bench verdicts into parts that come from the task, from the user simulator (and how it interacts with each task), and from plain re-runs. It does this for a small open agent (Qwen3-4B on a local llama.cpp server), talking to English users and to Hindi/Hinglish users who type in romanized, code-mixed text.
 
 > Status: **RQ1 is complete** ([report](results/rq1_analysis/report.md)). **RQ3** (the tau2-bench
 > PR #702 test) is complete ([report](results/rq3_analysis/report.md)), and **RQ2** (Hindi/Hinglish)
-> is next. The pre-registration is
+> is collecting data: 10 of 12 task-days logged as of 2026-12-22 (60 of 72 simulations), with outcomes
+> left unread until collection ends. The pre-registration is
 > frozen (tags `prereg-v1` to `prereg-v3`), and the RQ2 and RQ3 analysis scripts were frozen before
 > their data (tags `rq2-analysis-v1`, `rq3-analysis-v1`). See [Project status](#project-status).
+
+> **Results so far.** RQ1: changing only the user simulator moved pass^1 for the same agent from
+> 0.31 [0.17, 0.45] to 0.56 [0.39, 0.74] on the same 29 retail tasks (174 simulations, task-cluster
+> bootstrap 95% CIs), and both pre-registered variance components were above zero. RQ3: tau2-bench
+> PR #702 cut gpt-oss-120b's premature stops from 28/87 to 17/87, but the 95% CI on the difference
+> reaches 0, so the pre-registered hypothesis is reported as not supported. Upstream: bug report
+> [tau2-bench #710](https://github.com/sierra-research/tau2-bench/issues/710) and the RQ3 results posted on
+> [PR #702](https://github.com/sierra-research/tau2-bench/pull/702).
 
 ---
 
@@ -209,7 +218,7 @@ analysis reports; nothing is reported for a study before its data are complete.
 |---|---|---|---|
 | RQ1 | 29 judge-free retail tasks x 3 trials x 2 user simulators (gpt-oss-120b, qwen3.8-27b), English, tau2 `main` | **Final** (2026-10-25), [report](results/rq1_analysis/report.md) | pass^1 0.310 [0.172, 0.448] with gpt-oss-120b vs 0.563 [0.391, 0.736] with qwen3.8-27b. Re-run component 0.0690 [0.0345, 0.1092] (H1a) and task x simulator component 0.0868 [0.0361, 0.1289] (H1b): both supported. Agree-and-stop before the write: 11/87 vs 0/87 |
 | RQ3 | tau2 2.0 with and without PR #702 x the same 2 simulators x 29 tasks x 3 trials (348 simulations) | **Final** (2026-12-07), [report](results/rq3_analysis/report.md) | gpt-oss-120b strict premature stops 28/87 (base) vs 17/87 (fix), D = -0.126 [-0.253, 0.000]: H3a not supported (the CI reaches 0). Simulator gap in pass^1 0.253 vs 0.276, DiD -0.023 [-0.195, 0.161]: H3b not supported (weakly powered). pass^1 fix - base +0.080 [0.000, 0.172] (gpt-oss-120b), +0.103 [-0.034, 0.241] (qwen3.8-27b) |
-| RQ2 | First 12 of the tasks x 2 trials x {English plain, Hindi romanized, Hinglish code-mixed}, gpt-oss-120b, `tau-multilingual` branch | Next; pilots done | - |
+| RQ2 | First 12 of the tasks x 2 trials x {English plain, Hindi romanized, Hinglish code-mixed}, gpt-oss-120b, `tau-multilingual` branch | **Collecting**: 10 of 12 task-days (60 of 72 simulations) as of 2026-12-22, see [RESULTS_LOG](docs/RESULTS_LOG.md); analysis script frozen before the data (tag `rq2-analysis-v1`) | - (outcomes are not read until collection ends) |
 
 Pilots and smoke tests (never pooled with study data) are described in PREREGISTRATION section 9 and
 amendment A1, and in [docs/RESULTS_LOG.md](docs/RESULTS_LOG.md).
