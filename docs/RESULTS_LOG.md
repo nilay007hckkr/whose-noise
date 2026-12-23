@@ -1390,6 +1390,36 @@ Simulator tokens of the 6 saved simulations: 157K by our count (204K with the 1.
 heaviest RQ2 day; Groq reported no rate limit, so the margin is conservative. No outcome was looked at
 (section 10).
 
+## 2026-12-23: RQ2 day 11 (task 11/12, task 49); conversation replaced, and the replacement ends in a cut-off reply
+
+At 18:20 the probe showed the slow state (6.2 tokens/s): the laptop had slept on battery and woke at
+18:15 still on battery. The author plugged in and rebooted at 18:48; the probe then showed 55.3
+tokens/s. Started by hand at 18:50:33 IST, gate open (27 h after day 10), full quota, on Wi-Fi (Groq
+certificate chain valid, 10 of 10 HTTPS requests answered). Ended 19:08:17 with all 6 simulations
+saved, 0 infra errors, no rate-limit, certificate, DNS, timeout or connection errors, all ended
+`user_stop`, no "run config has changed" warning. Agent speed 31-44 tokens/s (median 40), no change of
+mains power during the run.
+
+`hi_romanized` trial 1 was replaced by tau2 at 18:56:56: the agent wrote a reply that did not end (5,997
+tokens in 182 s), cut at the context limit; the next agent request (16,474 tokens) was over the
+context, LiteLLM sent it 4 times, and tau2 started the simulation again. The replacement (18:56:58 to
+19:01:12) had an endless reply too: 4,585 tokens, in Devanagari, cut mid-sentence at the context limit
+at 19:01:10. The customer's next message ended the conversation, so no further agent request was made
+and nothing overflowed. The replacement was saved with the cut-off reply as its last agent turn
+(message 22 of 24). It is the first saved RQ2 conversation with such a reply.
+
+| Arm | merged_turns | first_turn_stop | script leak share per simulation |
+|---|---|---|---|
+| en_plain | 0/2 | 0/2 | - |
+| hi_romanized | 0/2 | 0/2 | 0.15, 0.06 |
+| hi_code_mixed | 0/2 | 0/2 | 0.04, 0.08 |
+
+Days 1-11 (22 simulations per arm): merged_turns en_plain 0/22, hi_romanized 2/22, hi_code_mixed 1/22;
+first_turn_stop 0/22 in every arm. Conversations replaced by tau2 after an agent-side event so far in
+RQ2: 8, all in the Hindi arms (`hi_romanized` 5, `hi_code_mixed` 3, `en_plain` 0); 7 after an endless
+reply, 1 after gradual growth past the context. Simulator tokens of the 6 saved simulations: 100K by our
+count (130K with the 1.3 margin). No outcome was looked at (section 10).
+
 ## Engineering notes that affect results
 
 - Tasks with NL assertions need an OpenAI judge; without a key they end in
